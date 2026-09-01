@@ -7,17 +7,15 @@ from source. Either way, the last step (loading it into Chrome) is the same.
 
 ## Option A: Download the pre-built release
 
-[![Download dist.zip](https://img.shields.io/badge/Download-dist.zip-3e6b52?style=for-the-badge)](https://github.com/OWNER/REPO/releases/latest/download/dist.zip)
+[![Download dist.zip](https://img.shields.io/badge/Download-dist.zip-3e6b52?style=for-the-badge)](https://github.com/Sarojdhakal307/NotesTask-Extension/releases/latest/download/dist.zip)
 
 1. Click the button above — it downloads `dist.zip`, always the latest tagged release.
 2. Unzip it. You'll get a folder (e.g. `dist`) containing `manifest.json` and the rest of the
    extension files.
 3. Continue to [Load it into Chrome](#load-it-into-chrome) below, using that unzipped folder.
 
-> This button only works once the repo has been pushed to GitHub and a release tag (e.g. `v0.1.0`)
-> has been pushed — `.github/workflows/release.yml` builds and attaches `dist.zip` automatically
-> whenever a `v*.*.*` tag is pushed. Replace `OWNER/REPO` in the badge link with the real GitHub
-> path once the repo exists.
+> `.github/workflows/release.yml` builds and attaches `dist.zip` automatically whenever a
+> `v*.*.*` tag is pushed.
 
 ## Option B: Build from source
 

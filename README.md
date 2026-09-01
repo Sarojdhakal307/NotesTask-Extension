@@ -18,7 +18,7 @@ on-device with `chrome.storage.local` — no account, no server, no sync.
 
 ## Install it
 
-[![Download dist.zip](https://img.shields.io/badge/Download-dist.zip-3e6b52?style=for-the-badge)](https://github.com/OWNER/REPO/releases/latest/download/dist.zip)
+[![Download dist.zip](https://img.shields.io/badge/Download-dist.zip-3e6b52?style=for-the-badge)](https://github.com/Sarojdhakal307/NotesTask-Extension/releases/latest/download/dist.zip)
 
 Grabs the pre-built extension from the latest GitHub release — no `npm install`/`npm run build`
 needed. See **[SETUP.md](SETUP.md)** for what to do with the download, or to build from source
