@@ -35,6 +35,7 @@ export interface Note {
 export interface Settings {
   theme: Theme;
   defaultSoundEnabled: boolean;
+  appName: string;
 }
 
 export interface AppState {

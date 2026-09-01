@@ -187,6 +187,32 @@ textarea { min-height: 78px; resize: vertical; margin: 9px 0; }
 .empty { display: grid; gap: 4px; padding: 40px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }
 .empty strong { color: var(--text); font-size: 15px; }
 
+.header-actions { display: flex; align-items: center; gap: 6px; }
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgb(20 18 12 / 45%);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 26px 18px; z-index: 10; backdrop-filter: blur(1px);
+}
+.modal {
+  width: 100%; max-width: 360px; max-height: calc(100vh - 52px); overflow-y: auto;
+  background: var(--raised); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-raised); padding: 18px;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.modal-header h2 { font-size: 16px; }
+.modal label { display: grid; gap: 6px; font: 700 12px Manrope, sans-serif; color: var(--muted); margin-bottom: 12px; }
+.modal label input { font: inherit; color: var(--text); font-weight: 400; }
+.modal-hint { color: var(--muted); font-size: 12px; margin: -6px 0 14px; }
+
+.help-section { margin-bottom: 16px; }
+.help-section:last-child { margin-bottom: 0; }
+.help-section h3 { font-size: 13px; margin-bottom: 8px; color: var(--accent); }
+.help-section ol, .help-section ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.help-section li { color: var(--text); }
+.help-section li b { color: var(--text); }
+.help-section p { color: var(--muted); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }

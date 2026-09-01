@@ -5,7 +5,7 @@ export const STORAGE_KEY = 'sarojnotes-state';
 const defaultState: AppState = {
   notes: [],
   tasks: [],
-  settings: { theme: 'paper', defaultSoundEnabled: false }
+  settings: { theme: 'paper', defaultSoundEnabled: false, appName: 'NotesTask' }
 };
 
 export async function loadState(): Promise<AppState> {

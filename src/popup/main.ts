@@ -14,6 +14,7 @@ let noteView: NoteView = 'all';
 let taskView: TaskView = 'open';
 let editingNoteId: string | null = null;
 let editingTaskId: string | null = null;
+let activeModal: 'settings' | 'help' | null = null;
 
 root.innerHTML = `<div class="loading"><span class="spinner"></span> Loading SarojNotes…</div>`;
 
@@ -232,24 +233,129 @@ function renderTasksSection(): string {
     </ul>`;
 }
 
+/* ---------- Settings & Help modals ---------- */
+
+function renderSettingsModal(): string {
+  return `<div class="modal-overlay" data-modal-overlay>
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="icon-button" type="button" data-close-modal title="Close">${ICONS.close}</button>
+      </div>
+      <form id="settings-form">
+        <label>App name
+          <input name="appName" value="${escapeHtml(state.settings.appName)}" placeholder="NotesTask" maxlength="40" />
+        </label>
+        <p class="modal-hint">Shown at the top of the popup. Leave blank to reset to the default name, "NotesTask".</p>
+        <div class="edit-actions">
+          <button class="button small" type="submit">${ICONS.check} Save</button>
+          <button class="button small ghost" type="button" data-close-modal>${ICONS.close} Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+}
+
+function renderHelpModal(): string {
+  return `<div class="modal-overlay" data-modal-overlay>
+    <div class="modal">
+      <div class="modal-header">
+        <h2>${ICONS.help} Help &amp; features</h2>
+        <button class="icon-button" type="button" data-close-modal title="Close">${ICONS.close}</button>
+      </div>
+      <div class="help-section">
+        <h3>Notes</h3>
+        <ol>
+          <li>Type a title and optional content in the capture box, add comma-separated tags, then click <b>Save note</b>.</li>
+          <li>Use the <b>All / Pinned / Archived</b> tabs to switch views, and the search box to find notes by title, content, tags, or source.</li>
+          <li>Pin a note to keep it at the top, archive it to tuck it away, or delete it permanently with the trash icon.</li>
+          <li>Click the pencil icon to edit a note in place.</li>
+        </ol>
+      </div>
+      <div class="help-section">
+        <h3>Tasks</h3>
+        <ol>
+          <li>Add a task title, choose a priority, and optionally set a deadline and sound alert, then click <b>Add task</b>.</li>
+          <li>Check the box next to a task to mark it complete; use <b>Open / Completed / All</b> to filter.</li>
+          <li>Overdue tasks are highlighted automatically. Edit or delete a task with the icons on the right.</li>
+        </ol>
+      </div>
+      <div class="help-section">
+        <h3>Customizing</h3>
+        <ul>
+          <li>Click the theme button in the header to cycle between Paper, Midnight, and Ocean themes.</li>
+          <li>Open <b>Settings</b> (gear icon) to rename the app, shown at the top of the popup. Default name is "NotesTask".</li>
+        </ul>
+      </div>
+      <div class="help-section">
+        <p>All notes and tasks are stored locally in your browser via chrome.storage — nothing is sent to a server.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function bindModalEvents(): void {
+  root.querySelector<HTMLButtonElement>('#settings-btn')?.addEventListener('click', () => {
+    activeModal = 'settings';
+    render();
+  });
+
+  root.querySelector<HTMLButtonElement>('#help-btn')?.addEventListener('click', () => {
+    activeModal = 'help';
+    render();
+  });
+
+  root.querySelectorAll<HTMLElement>('[data-modal-overlay]').forEach((overlay) =>
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) {
+        activeModal = null;
+        render();
+      }
+    })
+  );
+
+  root.querySelectorAll<HTMLButtonElement>('[data-close-modal]').forEach((button) =>
+    button.addEventListener('click', () => {
+      activeModal = null;
+      render();
+    })
+  );
+
+  root.querySelector<HTMLFormElement>('#settings-form')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget as HTMLFormElement);
+    state.settings.appName = String(data.get('appName')).trim() || 'NotesTask';
+    activeModal = null;
+    await saveState(state);
+    render();
+  });
+}
+
 /* ---------- Shell + events ---------- */
 
 function render(): void {
   root.innerHTML = `<div class="app-shell">
     <header>
-      <div class="brand">${LOGO_MARK}<div><span class="eyebrow">LOCAL-FIRST NOTEBOOK</span><h1>SarojNotes</h1></div></div>
-      <button id="theme-toggle" class="theme-toggle" type="button" title="Switch theme">
-        <span class="theme-swatch"></span>${THEME_LABEL[state.settings.theme]}
-      </button>
+      <div class="brand">${LOGO_MARK}<div><span class="eyebrow">LOCAL-FIRST NOTEBOOK</span><h1>${escapeHtml(state.settings.appName)}</h1></div></div>
+      <div class="header-actions">
+        <button id="help-btn" class="icon-button" type="button" title="Help &amp; features">${ICONS.help}</button>
+        <button id="settings-btn" class="icon-button" type="button" title="Settings">${ICONS.settings}</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" title="Switch theme">
+          <span class="theme-swatch"></span>${THEME_LABEL[state.settings.theme]}
+        </button>
+      </div>
     </header>
     <nav class="primary-tabs">
       <button class="primary-tab ${primaryTab === 'notes' ? 'active' : ''}" data-primary-tab="notes">${ICONS.edit} Notes</button>
       <button class="primary-tab ${primaryTab === 'tasks' ? 'active' : ''}" data-primary-tab="tasks">${ICONS.bell} Tasks</button>
     </nav>
     ${primaryTab === 'notes' ? renderNotesSection() : renderTasksSection()}
+    ${activeModal === 'settings' ? renderSettingsModal() : ''}
+    ${activeModal === 'help' ? renderHelpModal() : ''}
   </div>`;
 
   document.documentElement.dataset.theme = state.settings.theme;
+  document.title = state.settings.appName;
 
   root.querySelector<HTMLButtonElement>('#theme-toggle')!.addEventListener('click', async () => {
     const nextIndex = (THEME_ORDER.indexOf(state.settings.theme) + 1) % THEME_ORDER.length;
@@ -280,6 +386,7 @@ function render(): void {
 
   if (primaryTab === 'notes') bindNoteEvents();
   else bindTaskEvents();
+  bindModalEvents();
 }
 
 function bindNoteEvents(): void {
