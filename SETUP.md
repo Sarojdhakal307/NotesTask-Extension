@@ -15,7 +15,8 @@ from source. Either way, the last step (loading it into Chrome) is the same.
 3. Continue to [Load it into Chrome](#load-it-into-chrome) below, using that unzipped folder.
 
 > `.github/workflows/release.yml` builds and attaches `dist.zip` automatically whenever a
-> `v*.*.*` tag is pushed.
+> `v*.*.*` tag is pushed. See [.github/docs/PUSH_GUIDE.md](.github/docs/PUSH_GUIDE.md) for the
+> exact commands to cut a new release.
 
 ## Option B: Build from source
 
