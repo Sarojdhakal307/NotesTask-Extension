@@ -45,3 +45,8 @@ src/
 
 Cloud sync, rich Markdown editing, and other integrations are tracked in
 `Chromeextention.plan.me`.
+
+## Author
+
+Created by [Saroj Dhakal](https://www.sarojdhakal.com), a full stack developer in Kathmandu, Nepal.
+Read [how it was built](https://www.sarojdhakal.com/projects/notestask).
